@@ -1,4 +1,5 @@
 using Biblioteka.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteka.WebApi.Controllers;
@@ -17,6 +18,7 @@ public class AsistentController : ControllerBase
     public record UpitZaAsistentaRequest(string Pitanje);
     public record OdgovorAsistentaDto(string Odgovor);
 
+    [Authorize]
     [HttpPost("upit")]
     public async Task<ActionResult<OdgovorAsistentaDto>> PostaviPitanje(
         [FromBody] UpitZaAsistentaRequest request,

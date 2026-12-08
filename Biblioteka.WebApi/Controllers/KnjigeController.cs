@@ -2,6 +2,7 @@ using Biblioteka.Application.DTOs;
 using Biblioteka.Application.Features.Knjige;
 using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Biblioteka.WebApi.Controllers;
@@ -36,6 +37,7 @@ public class KnjigeController : ControllerBase
         return Ok(rezultat);
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<KnjigaDto>> Kreiraj(
         [FromBody] KreirajKnjiguDto dto,

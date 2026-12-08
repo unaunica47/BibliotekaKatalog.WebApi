@@ -1,44 +1,77 @@
 @Biblioteka.WebApi_HostAddress = http://localhost:5096
+@JwtToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxYzdjOTEwNi1kMTcwLTQyNDctYTZkOS0wMGVjNzM4NjM5MTMiLCJlbWFpbCI6InRlb2ZpbG92aWN1bmEwNEBnbWFpbC5jb20iLCJqdGkiOiIxZGI5NzMxMC02ZDRhLTQzM2ItYjQ2Ny03YjJjZGM2MzEwOTQiLCJpbWUiOiJVbmEiLCJwcmV6aW1lIjoiVGVvZmlsb3ZpYyIsImV4cCI6MTc5Njc0Nzc5NSwiaXNzIjoiQmlibGlvdGVrYS5XZWJBcGkiLCJhdWQiOiJCaWJsaW90ZWthLkNsaWVudCJ9.8pnIBPQNe0kAil5xxO7n_p5rFZcqBgrCWUbwUxMGrPg
 
-GET {{Biblioteka.WebApi_HostAddress}}/openapi/v1.json
+### Sve knjige iz baze (javno)
+GET {{Biblioteka.WebApi_HostAddress}}/api/knjige
 Accept: application/json
 
-###
-
-GET {{Biblioteka.WebApi_HostAddress}}/weatherforecast/
+### Samo slobodne knjige (javno)
+GET {{Biblioteka.WebApi_HostAddress}}/api/knjige?samoSlobodne=true
 Accept: application/json
 
-###
+### Pretraga po naslovu (javno)
+GET {{Biblioteka.WebApi_HostAddress}}/api/knjige?naslov=Jane
+Accept: application/json
 
-POST http://localhost:5096/api/asistent/upit
+### Registracija novog korisnika
+POST {{Biblioteka.WebApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "ime": "Una",
+  "prezime": "Teofilovic",
+  "email": "teofilovicuna04@gmail.com",
+  "password": "Lozinka123!"
+}
+
+### Prijava i dobijanje JWT tokena
+POST {{Biblioteka.WebApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "teofilovicuna04@gmail.com",
+  "password": "Lozinka123!"
+}
+
+### Test neautorizovanog poziva asistentu bez tokena (očekivano: 401 Unauthorized)
+POST {{Biblioteka.WebApi_HostAddress}}/api/asistent/upit
 Content-Type: application/json
 
 {
   "pitanje": "Imate li neku knjigu od Džejn Ostin koja ima slobodan primerak?"
 }
 
-###
-
-POST http://localhost:5096/api/asistent/upit
+### Upit asistentu 1 (sa JWT tokenom)
+POST {{Biblioteka.WebApi_HostAddress}}/api/asistent/upit
 Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
+
+{
+  "pitanje": "Imate li neku knjigu od Džejn Ostin koja ima slobodan primerak?"
+}
+
+### Upit asistentu 2 (sa JWT tokenom)
+POST {{Biblioteka.WebApi_HostAddress}}/api/asistent/upit
+Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
 
 {
   "pitanje": "Imate li neku knjigu iz žanra Triler ili Klasik koja je trenutno slobodna?"
 }
 
-###
-
-POST http://localhost:5096/api/asistent/upit
+### Upit asistentu 3 (sa JWT tokenom)
+POST {{Biblioteka.WebApi_HostAddress}}/api/asistent/upit
 Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
 
 {
   "pitanje": "Koje knjige od Dostojevskog imate?"
 }
 
-###
-
-POST http://localhost:5096/api/asistent/upit
+### Upit asistentu 4 (sa JWT tokenom)
+POST {{Biblioteka.WebApi_HostAddress}}/api/asistent/upit
 Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
 
 {
   "pitanje": "Imate li neku knjigu iz prošlog veka?"

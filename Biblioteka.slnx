@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Biblioteka.Application/Biblioteka.Application.csproj" />
+  <Project Path="Biblioteka.Domain/Biblioteka.Domain.csproj" />
+  <Project Path="Biblioteka.Infrastructure/Biblioteka.Infrastructure.csproj" />
+  <Project Path="Biblioteka.WebApi/Biblioteka.WebApi.csproj" />
+</Solution>

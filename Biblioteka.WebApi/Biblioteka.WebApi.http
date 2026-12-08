@@ -1,0 +1,45 @@
+@Biblioteka.WebApi_HostAddress = http://localhost:5096
+
+GET {{Biblioteka.WebApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Biblioteka.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST http://localhost:5096/api/asistent/upit
+Content-Type: application/json
+
+{
+  "pitanje": "Imate li neku knjigu od Džejn Ostin koja ima slobodan primerak?"
+}
+
+###
+
+POST http://localhost:5096/api/asistent/upit
+Content-Type: application/json
+
+{
+  "pitanje": "Imate li neku knjigu iz žanra Triler ili Klasik koja je trenutno slobodna?"
+}
+
+###
+
+POST http://localhost:5096/api/asistent/upit
+Content-Type: application/json
+
+{
+  "pitanje": "Koje knjige od Dostojevskog imate?"
+}
+
+###
+
+POST http://localhost:5096/api/asistent/upit
+Content-Type: application/json
+
+{
+  "pitanje": "Imate li neku knjigu iz prošlog veka?"
+}
